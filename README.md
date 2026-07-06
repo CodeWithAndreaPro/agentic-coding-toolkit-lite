@@ -18,11 +18,11 @@ The goal: AI-assisted development with a focus on quality over speed.
 
 ACT Lite contains these core workflow skills:
 
-- `/act-interview`: Ask focused questions to clarify the request before planning
-- `/act-create-spec`: Turn the conversation into a clear written plan
-- `/act-refine-spec`: Review the plan for gaps, contradictions, and wrong assumptions
-- `/act-create-issues`: Break the plan into smaller implementation tasks
-- `/act-implement`: Implement one task or a small plan
+- `/act-interview`: Resolve intent, terminology, constraints, and key decisions before writing a spec
+- `/act-create-spec`: Save the conversation context as a traceable spec and interview ledger
+- `/act-refine-spec`: Review a spec for contradictions, gaps, risky assumptions, and codebase misalignment
+- `/act-create-issues`: Decompose an approved spec into independently executable implementation tasks
+- `/act-implement`: Implement an approved task or small spec, with tests and verification
 
 ACT Pro also includes Flutter skills, Git automation skills, agents, hooks, setup recipes, migration tools, and testing workflows. See the official [Agentic Coding Toolkit](https://agentictoolkit.dev/) for more details.
 
