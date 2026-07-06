@@ -2,7 +2,7 @@
 
 [![Docs](https://img.shields.io/badge/Docs-agentictoolkit.dev-blue?logo=readthedocs&logoColor=white)](https://docs.agentictoolkit.dev)
 
-A free, lightweight distribution of the [Agentic Coding Toolkit](https://agentictoolkit.dev/) core workflow for Claude Code, OpenCode, Cursor, Codex, Antigravity, and Gemini CLI.
+A free, lightweight distribution of the [Agentic Coding Toolkit](https://agentictoolkit.dev/) core workflow for Claude Code, OpenCode, Cursor, Codex, and Antigravity.
 
 ## Why This Toolkit?
 
@@ -171,7 +171,7 @@ Each stage produces files that inform the next, reducing ambiguity and rework.
 
 ## Requirements
 
-- [Claude Code](https://claude.ai/code), [OpenCode](https://opencode.ai/docs/), [Codex CLI](https://developers.openai.com/codex/cli), [Cursor](https://cursor.com/), Antigravity, and/or Gemini CLI
+- [Claude Code](https://claude.ai/code), [OpenCode](https://opencode.ai/docs/), [Codex CLI](https://developers.openai.com/codex/cli), [Cursor](https://cursor.com/), or [Antigravity](https://antigravity.google/)
 - [Node.js](https://nodejs.org/) (used by the installer for shared settings and Codex skill generation)
 - Git
 
