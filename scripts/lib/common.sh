@@ -50,11 +50,10 @@ parse_tool_args() {
 resolve_config_path() {
   local raw_path="$1"
 
-  if [[ "$raw_path" == "~" ]]; then
-    raw_path="$HOME"
-  elif [[ "$raw_path" == ~/* ]]; then
-    raw_path="$HOME/${raw_path#~/}"
-  fi
+  case "$raw_path" in
+    "~") raw_path="$HOME" ;;
+    "~/"*) raw_path="$HOME/${raw_path#\~/}" ;;
+  esac
 
   if [[ "$raw_path" == /* ]]; then
     echo "$raw_path"
