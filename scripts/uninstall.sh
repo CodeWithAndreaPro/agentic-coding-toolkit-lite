@@ -9,8 +9,8 @@ BLUE='\033[0;34m'
 CYAN='\033[0;36m'
 NC='\033[0m'
 
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-TOOLKIT_PATH="$(cd "$SCRIPT_DIR/.." && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd -P)"
+TOOLKIT_PATH="$(cd "$SCRIPT_DIR/.." && pwd -P)"
 
 # shellcheck disable=SC1091
 source "$SCRIPT_DIR/lib/common.sh"
