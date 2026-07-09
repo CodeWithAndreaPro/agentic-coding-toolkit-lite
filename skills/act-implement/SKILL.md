@@ -15,6 +15,6 @@ Run static analysis and focused tests during work.
 
 Run the full suite once before finishing.
 
-Mark all acceptance criteria as completed if stored locally.
+Mark all acceptance criteria as completed.
 
 Unless `--do-not-commit` is passed, commit only intended files.

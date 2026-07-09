@@ -7,8 +7,6 @@ tools: [Read, Glob, Grep, Edit, Write, AskUserQuestion, SlashCommand]
 
 Interview the user until the request has shared language, clear intent, resolved decision dependencies, and enough product-contract detail to write a faithful Spec. Start by grounding the discussion in the project's domain model, then walk the product behavior tree one branch at a time.
 
-Request input: $ARGUMENTS
-
 ## Interview Posture
 
 Ask one question at a time. Prefix each user-facing question with `Question N:` and increment `N` through the interview. Wait for the answer before moving on.
@@ -96,3 +94,5 @@ If the user asks for a summary, read [summary-format.md](./references/summary-fo
 If the user asks to write the Spec before blockers are resolved, honor the request. Preserve unresolved blockers so the Spec can carry them forward as Blocking Questions.
 
 If the user chooses `act-create-spec`, invoke it in the same session with the gathered interview context.
+
+Don't proceed with the plan until I give the go-ahead.

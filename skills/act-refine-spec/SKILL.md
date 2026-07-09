@@ -7,8 +7,6 @@ tools: [Read, Glob, Grep, Bash, AskUserQuestion, Edit]
 
 Review a Spec as an adversarial refinement pass. Prioritize findings that would make downstream work unsafe, ambiguous, or wasteful.
 
-Spec to review: $ARGUMENTS
-
 ## Inputs
 
 If no Spec is provided, ask for it. If it is unreadable, report it clearly and stop.

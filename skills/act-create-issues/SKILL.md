@@ -7,8 +7,6 @@ tools: [Read, Write, Glob, Grep, Bash, AskUserQuestion, Skill]
 
 Turn a Spec into standalone Work Items after user approval.
 
-Spec to decompose: $ARGUMENTS
-
 ## Process
 
 ### 1. Check readiness
