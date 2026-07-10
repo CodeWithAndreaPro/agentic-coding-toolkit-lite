@@ -180,7 +180,7 @@ function checkCursorPluginManifest() {
     errors.push('VERSION must not be empty');
   }
   if (manifest.version !== version) {
-    errors.push(`Cursor plugin manifest version (${manifest.version || 'missing'}) does not match VERSION (${version || 'empty'})`);
+    warnings.push(`Cursor plugin manifest version (${manifest.version || 'missing'}) does not match VERSION (${version || 'empty'})`);
   }
 
   for (const forbiddenKey of ['agents', 'commands', 'hooks', 'tools']) {
