@@ -17,7 +17,11 @@ source "$SCRIPT_DIR/lib/common.sh"
 # shellcheck disable=SC1091
 source "$SCRIPT_DIR/lib/codex.sh"
 # shellcheck disable=SC1091
+source "$SCRIPT_DIR/lib/copilot.sh"
+# shellcheck disable=SC1091
 source "$SCRIPT_DIR/lib/uninstall-codex.sh"
+# shellcheck disable=SC1091
+source "$SCRIPT_DIR/lib/uninstall-copilot.sh"
 
 LITE_SKILLS=(
   "act-config"
@@ -34,7 +38,7 @@ CONFIG_DIR=""
 CONFIG_DIR_PROVIDED=false
 
 usage() {
-  echo "Usage: uninstall.sh --tool [claude|opencode|cursor|codex|gemini|antigravity] [--config-dir <path>]"
+  echo "Usage: uninstall.sh --tool [claude|opencode|cursor|codex|gemini|antigravity|copilot] [--config-dir <path>]"
 }
 
 parse_tool_args "$@"
@@ -72,6 +76,8 @@ else
 
     if [[ "$TOOL" == "codex" ]]; then
       remove_codex_skill_dir "$SOURCE_DIR/$dirname" "$target" "$dirname" "skills/$dirname/SKILL.md"
+    elif [[ "$TOOL" == "copilot" ]]; then
+      remove_copilot_skill_dir "$SOURCE_DIR/$dirname" "$target" "$dirname" "skills/$dirname/SKILL.md"
     else
       remove_lite_skill_symlink "$target" "$SOURCE_DIR/$dirname" "$dirname"
     fi

@@ -34,7 +34,7 @@ parse_tool_args() {
     exit 1
   fi
 
-  if [[ "$TOOL" != "claude" && "$TOOL" != "opencode" && "$TOOL" != "cursor" && "$TOOL" != "codex" && "$TOOL" != "gemini" && "$TOOL" != "antigravity" ]]; then
+  if [[ "$TOOL" != "claude" && "$TOOL" != "opencode" && "$TOOL" != "cursor" && "$TOOL" != "codex" && "$TOOL" != "gemini" && "$TOOL" != "antigravity" && "$TOOL" != "copilot" ]]; then
     echo -e "${RED}Invalid tool: $TOOL${NC}"
     usage
     exit 1
@@ -84,6 +84,8 @@ configure_tool() {
     TOOL_LABEL="Codex"
   elif [[ "$TOOL" == "gemini" || "$TOOL" == "antigravity" ]]; then
     TOOL_LABEL="Antigravity / Gemini CLI"
+  elif [[ "$TOOL" == "copilot" ]]; then
+    TOOL_LABEL="GitHub Copilot CLI"
   else
     TOOL_LABEL="Cursor"
   fi
@@ -97,6 +99,9 @@ get_target_dir() {
     echo "$HOME/.codex/skills"
   elif [[ "$TOOL" == "gemini" || "$TOOL" == "antigravity" ]]; then
     echo "$HOME/.gemini/$folder_type"
+  elif [[ "$TOOL" == "copilot" ]]; then
+    local copilot_home="${COPILOT_HOME:-$HOME/.copilot}"
+    echo "$copilot_home/$folder_type"
   else
     echo "$HOME/.config/opencode/$folder_type"
   fi

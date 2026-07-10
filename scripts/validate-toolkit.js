@@ -31,10 +31,16 @@ const requiredFiles = [
   'scripts/lib/bootstrap-act-settings.js',
   'scripts/lib/codex.sh',
   'scripts/lib/common.sh',
+  'scripts/lib/copilot.sh',
   'scripts/lib/install-codex.sh',
+  'scripts/lib/install-copilot.sh',
+  'scripts/lib/transform-skill-common.mjs',
   'scripts/lib/transform-skill-codex.js',
   'scripts/lib/transform-skill-codex.mjs',
+  'scripts/lib/transform-skill-copilot.js',
+  'scripts/lib/transform-skill-copilot.mjs',
   'scripts/lib/uninstall-codex.sh',
+  'scripts/lib/uninstall-copilot.sh',
 ];
 
 const disallowedPaths = [
