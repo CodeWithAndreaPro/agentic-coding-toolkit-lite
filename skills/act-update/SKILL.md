@@ -44,6 +44,9 @@ Then run the install script:
 
     # Codex
     cd ~/.agentic-coding-toolkit-lite && ./scripts/install.sh --tool codex
+
+    # GitHub Copilot CLI
+    cd ~/.agentic-coding-toolkit-lite && ./scripts/install.sh --tool copilot
 ```
 
 STOP here if not properly installed.
@@ -239,7 +242,7 @@ or stale-link cleanup, and should be user-controlled.
 After successful pull, detect likely tooling usage from existing ACT Lite skill installs:
 
 ```bash
-ls ~/.claude/skills/act-update ~/.config/opencode/skills/act-update ~/.cursor/plugins/local/agentic-coding-toolkit ~/.codex/skills/act-update/SKILL.md ~/.gemini/skills/act-update 2>/dev/null
+ls ~/.claude/skills/act-update ~/.config/opencode/skills/act-update ~/.cursor/plugins/local/agentic-coding-toolkit ~/.codex/skills/act-update/SKILL.md ~/.gemini/skills/act-update ~/.copilot/skills/act-update 2>/dev/null
 ```
 
 Then provide post-update commands:
@@ -250,11 +253,13 @@ Then provide post-update commands:
 - If Codex skill link exists: suggest `cd ~/.agentic-coding-toolkit-lite && ./scripts/install.sh --tool codex`
 - If Gemini skill exists: suggest `cd ~/.agentic-coding-toolkit-lite && ./scripts/install.sh --tool gemini`
 - If Antigravity skill exists: suggest `cd ~/.agentic-coding-toolkit-lite && ./scripts/install.sh --tool antigravity`
+- If Copilot skill exists: suggest `cd ~/.agentic-coding-toolkit-lite && ./scripts/install.sh --tool copilot`
 - If Claude and/or OpenCode are found: remind the user to restart those CLI sessions after reinstalling
 - If Cursor is found: remind the user to reload or restart Cursor after reinstalling
 - If Codex is found: remind the user to restart Codex or refresh `/skills` after reinstalling
 - If Gemini is found: remind the user to restart Gemini CLI or refresh skills after reinstalling
 - If Antigravity is found: remind the user to restart Antigravity or refresh skills after reinstalling
+- If Copilot is found: remind the user to run `/skills reload` or restart GitHub Copilot CLI after reinstalling
 - If multiple are found: suggest running each relevant install command and include the relevant restart/reload reminder for each detected tool
 - If none are found: show all supported options and ask which CLI/editor the user uses
 </step>
@@ -285,7 +290,10 @@ Gemini:
 Antigravity:
     cd ~/.agentic-coding-toolkit-lite && ./scripts/install.sh --tool antigravity
 
-Then restart any affected Claude/OpenCode CLI sessions, reload or restart Cursor if installed, refresh Codex `/skills` or restart Codex if installed, and restart Gemini CLI or Antigravity if installed, to pick up updates.
+GitHub Copilot CLI:
+    cd ~/.agentic-coding-toolkit-lite && ./scripts/install.sh --tool copilot
+
+Then restart any affected Claude/OpenCode CLI sessions, reload or restart Cursor if installed, refresh Codex `/skills` or restart Codex if installed, restart Gemini CLI or Antigravity if installed, and run `/skills reload` or restart GitHub Copilot CLI if installed, to pick up updates.
 
 [View full changelog](https://github.com/CodeWithAndreaPro/agentic-coding-toolkit-lite/blob/main/CHANGELOG.md)
 ```
