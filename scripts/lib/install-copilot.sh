@@ -54,10 +54,13 @@ install_copilot_skill_dir() {
       replace_allowed=true
     else
       echo -e "  ${YELLOW}⚠${NC} $target_dir exists and is not an ACT-generated Copilot skill"
-      read -p "    Replace with generated ACT Lite Copilot skill? [Y/n] " -n 1 -r
-      echo ""
-      if [[ -z "$REPLY" || $REPLY =~ ^[Yy]$ ]]; then
-        replace_allowed=true
+      if read -p "    Replace with generated ACT Lite Copilot skill? [Y/n] " -n 1 -r; then
+        echo ""
+        if [[ -z "$REPLY" || $REPLY =~ ^[Yy]$ ]]; then
+          replace_allowed=true
+        fi
+      else
+        echo ""
       fi
     fi
   else
@@ -106,7 +109,11 @@ install_copilot_skill_dir() {
   done < <(find "$tmp_dir" -type f -name '*.md' -print0)
 
   if [ "$target_exists" = true ]; then
-    rm -rf "$target_dir"
+    if ! rm -rf "$target_dir"; then
+      echo -e "  ${RED}✗${NC} Failed to remove existing Copilot skill dir: $target_dir"
+      rm -rf "$tmp_dir"
+      exit 1
+    fi
   fi
   if ! mv "$tmp_dir" "$target_dir"; then
     echo -e "  ${RED}✗${NC} Failed to install generated Copilot skill: $target_dir"
