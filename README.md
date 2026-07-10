@@ -2,7 +2,7 @@
 
 [![Docs](https://img.shields.io/badge/Docs-agentictoolkit.dev-blue?logo=readthedocs&logoColor=white)](https://docs.agentictoolkit.dev)
 
-A free, lightweight distribution of the [Agentic Coding Toolkit](https://agentictoolkit.dev/) core workflow for Claude Code, OpenCode, Cursor, Codex, and Antigravity.
+A free, lightweight distribution of the [Agentic Coding Toolkit](https://agentictoolkit.dev/) core workflow for Claude Code, OpenCode, Cursor, Codex, Antigravity, and GitHub Copilot CLI.
 
 ## Why This Toolkit?
 
@@ -50,6 +50,7 @@ cd ~/.agentic-coding-toolkit-lite && ./scripts/install.sh --tool opencode
 cd ~/.agentic-coding-toolkit-lite && ./scripts/install.sh --tool cursor
 cd ~/.agentic-coding-toolkit-lite && ./scripts/install.sh --tool codex
 cd ~/.agentic-coding-toolkit-lite && ./scripts/install.sh --tool antigravity
+cd ~/.agentic-coding-toolkit-lite && ./scripts/install.sh --tool copilot
 ```
 
 #### Claude Code: Custom Config Directory
@@ -87,6 +88,7 @@ In Codex, use `/skills` to discover ACT skills, or mention a skill directly wher
 | Cursor | `~/.cursor/plugins/local/agentic-coding-toolkit` | local plugin plus Lite skills |
 | Codex | `~/.codex/skills/` | generated Codex-compatible Lite skill copies |
 | Antigravity / Gemini CLI | `~/.gemini/skills/` | Lite skills for Antigravity and compatible Gemini CLI auth modes |
+| GitHub Copilot CLI | `~/.copilot/skills/`, or `$COPILOT_HOME/skills` | generated Copilot-compatible Lite skill copies |
 
 The installer also saves ACT settings to `~/.config/agentic-coding-toolkit/act-settings.json`.
 
@@ -119,7 +121,10 @@ cd ~/.agentic-coding-toolkit-lite && ./scripts/install.sh --tool opencode
 cd ~/.agentic-coding-toolkit-lite && ./scripts/install.sh --tool cursor
 cd ~/.agentic-coding-toolkit-lite && ./scripts/install.sh --tool codex
 cd ~/.agentic-coding-toolkit-lite && ./scripts/install.sh --tool antigravity
+cd ~/.agentic-coding-toolkit-lite && ./scripts/install.sh --tool copilot
 ```
+
+For GitHub Copilot CLI, run `/skills reload` after reinstalling, or restart Copilot if reload is unavailable.
 
 ### 3. Restart And Verify
 
@@ -139,6 +144,7 @@ cd ~/.agentic-coding-toolkit-lite && ./scripts/uninstall.sh --tool opencode
 cd ~/.agentic-coding-toolkit-lite && ./scripts/uninstall.sh --tool cursor
 cd ~/.agentic-coding-toolkit-lite && ./scripts/uninstall.sh --tool codex
 cd ~/.agentic-coding-toolkit-lite && ./scripts/uninstall.sh --tool antigravity
+cd ~/.agentic-coding-toolkit-lite && ./scripts/uninstall.sh --tool copilot
 ```
 
 ## Workflow Overview
@@ -149,6 +155,7 @@ The toolkit follows a structured development flow built around direct workflow s
 - Cursor: invoke `/act-*` workflow skills directly
 - OpenCode: use `/skills` to discover and run the same workflow skills
 - Codex: use `/skills` to discover ACT skills, or mention a skill such as `$act-create-spec` where supported
+- GitHub Copilot CLI: use `/skills` to discover and run the same workflow skills
 
 ```
 /act-interview "add user authentication"
@@ -171,9 +178,11 @@ Each stage produces files that inform the next, reducing ambiguity and rework.
 
 ## Requirements
 
-- [Claude Code](https://claude.ai/code), [OpenCode](https://opencode.ai/docs/), [Codex CLI](https://developers.openai.com/codex/cli), [Cursor](https://cursor.com/), or [Antigravity](https://antigravity.google/)
+- [Claude Code](https://claude.ai/code), [OpenCode](https://opencode.ai/docs/), [Codex CLI](https://developers.openai.com/codex/cli), [Cursor](https://cursor.com/), [Antigravity](https://antigravity.google/), or GitHub Copilot CLI `>= 1.0.63`
 - [Node.js](https://nodejs.org/) (used by the installer for shared settings and Codex skill generation)
 - Git
+
+GitHub Copilot CLI `>= 1.0.63` is the supported Copilot version because ACT Lite assumes skill discovery and relative-path behavior are reliable on supported versions. The installer does not check the Copilot binary or enforce this version.
 
 ## License
 

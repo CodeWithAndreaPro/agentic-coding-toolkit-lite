@@ -54,6 +54,14 @@ function assertFails(name, expected, mutate) {
   assert.match(output, expected, `${name} did not report ${expected}:\n${output}`);
 }
 
+function assertWarns(name, expected, mutate) {
+  const fixture = withFixture(name, mutate);
+  const result = runValidator(fixture);
+  assert.strictEqual(result.status, 0, `${name} failed unexpectedly:\n${result.stdout}\n${result.stderr}`);
+  const output = `${result.stdout}\n${result.stderr}`;
+  assert.match(output, expected, `${name} did not warn ${expected}:\n${output}`);
+}
+
 assertPasses('clean');
 
 assertFails('missing-skill', /missing required skill directory: skills\/act-implement\//, (fixture) => {
@@ -64,7 +72,19 @@ assertFails('disallowed-directory', /disallowed Lite package surface present: ag
   fs.mkdirSync(path.join(fixture, 'agents'));
 });
 
-assertFails('version-mismatch', /does not match VERSION/, (fixture) => {
+assertFails('disallowed-hooks-directory', /disallowed Lite package surface present: hooks\//, (fixture) => {
+  fs.mkdirSync(path.join(fixture, 'hooks'));
+});
+
+assertFails('disallowed-transform-agent', /disallowed Lite package surface present: scripts\/lib\/transform-agent\.js/, (fixture) => {
+  fs.writeFileSync(path.join(fixture, 'scripts', 'lib', 'transform-agent.js'), '');
+});
+
+assertFails('missing-copilot-helper', /missing required file: scripts\/lib\/copilot\.sh/, (fixture) => {
+  fs.rmSync(path.join(fixture, 'scripts', 'lib', 'copilot.sh'), { force: true });
+});
+
+assertWarns('version-mismatch', /does not match VERSION/, (fixture) => {
   const manifestPath = path.join(fixture, '.cursor-plugin', 'plugin.json');
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   manifest.version = '0.0.0';

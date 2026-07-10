@@ -17,14 +17,18 @@ source "$SCRIPT_DIR/lib/common.sh"
 # shellcheck disable=SC1091
 source "$SCRIPT_DIR/lib/codex.sh"
 # shellcheck disable=SC1091
+source "$SCRIPT_DIR/lib/copilot.sh"
+# shellcheck disable=SC1091
 source "$SCRIPT_DIR/lib/install-codex.sh"
+# shellcheck disable=SC1091
+source "$SCRIPT_DIR/lib/install-copilot.sh"
 
 TOOL=""
 CONFIG_DIR=""
 CONFIG_DIR_PROVIDED=false
 
 usage() {
-  echo "Usage: install.sh --tool [claude|opencode|cursor|codex|gemini|antigravity] [--config-dir <path>]"
+  echo "Usage: install.sh --tool [claude|opencode|cursor|codex|gemini|antigravity|copilot] [--config-dir <path>]"
 }
 
 parse_tool_args "$@"
@@ -35,6 +39,7 @@ ACT_CONFIG_ROOT="$HOME/.config/agentic-coding-toolkit"
 ACT_SHARED_BIN_DIR="$ACT_CONFIG_ROOT/bin"
 ACT_SHARED_RUNTIME_HELPER="act-run-script.js"
 ACT_SKILL_CODEX_TRANSFORM_SCRIPT="$TOOLKIT_PATH/scripts/lib/transform-skill-codex.js"
+ACT_SKILL_COPILOT_TRANSFORM_SCRIPT="$TOOLKIT_PATH/scripts/lib/transform-skill-copilot.js"
 CURSOR_PLUGIN_MANIFEST="$TOOLKIT_PATH/.cursor-plugin/plugin.json"
 CURSOR_LOCAL_PLUGIN_DIR="$HOME/.cursor/plugins/local"
 CURSOR_PLUGIN_LINK="$CURSOR_LOCAL_PLUGIN_DIR/agentic-coding-toolkit"
@@ -119,7 +124,7 @@ if ! mkdir -p "$TARGET_DIR"; then
   exit 1
 fi
 
-if [[ "$TOOL" != "codex" ]]; then
+if [[ "$TOOL" != "codex" && "$TOOL" != "copilot" ]]; then
   reset_skill_conflict_state
 fi
 
@@ -134,17 +139,21 @@ for dirname in "${LITE_SKILLS[@]}"; do
 
   if [[ "$TOOL" == "codex" ]]; then
     install_codex_skill_dir "$SOURCE_DIR/$dirname" "$target" "skills/$dirname/SKILL.md"
+  elif [[ "$TOOL" == "copilot" ]]; then
+    install_copilot_skill_dir "$SOURCE_DIR/$dirname" "$target" "skills/$dirname/SKILL.md"
   else
     install_skill_symlink "$source_path" "$target" "$dirname"
   fi
 done
 
-if [[ "$TOOL" != "codex" ]]; then
+if [[ "$TOOL" != "codex" && "$TOOL" != "copilot" ]]; then
   print_skill_conflict_summary
 fi
 
 if [[ "$TOOL" == "codex" ]]; then
   echo -e "${CYAN}•${NC} Restart Codex if ACT Lite skills do not appear or still show old content"
+elif [[ "$TOOL" == "copilot" ]]; then
+  echo -e "${CYAN}•${NC} Restart GitHub Copilot CLI if ACT Lite skills do not appear or still show old content"
 fi
 
 echo ""

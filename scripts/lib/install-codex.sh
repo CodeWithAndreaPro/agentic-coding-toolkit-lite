@@ -28,10 +28,13 @@ install_codex_skill_dir() {
       replace_allowed=true
     else
       echo -e "  ${YELLOW}⚠${NC} $target_dir exists and is not an ACT-generated Codex skill"
-      read -p "    Replace with generated ACT Lite Codex skill? [Y/n] " -n 1 -r
-      echo ""
-      if [[ -z "$REPLY" || $REPLY =~ ^[Yy]$ ]]; then
-        replace_allowed=true
+      if read -p "    Replace with generated ACT Lite Codex skill? [Y/n] " -n 1 -r; then
+        echo ""
+        if [[ -z "$REPLY" || $REPLY =~ ^[Yy]$ ]]; then
+          replace_allowed=true
+        fi
+      else
+        echo ""
       fi
     fi
   else

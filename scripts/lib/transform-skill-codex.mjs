@@ -1,3 +1,11 @@
+import {
+  splitFrontMatter,
+  transformFrontMatter,
+  transformSkill,
+  validateTransformedSkill,
+  rewriteRuntimeReferences,
+} from './transform-skill-common.mjs';
+
 const unsupportedFrontMatterKeys = new Set(['tools', 'allowed-tools']);
 const codexRuntimeNotice = [
   '<codex_runtime>',
@@ -16,125 +24,39 @@ const forbiddenOutputPatterns = [
 ];
 const actSlashInvocationPattern = /(^|[^A-Za-z0-9_./~-])\/act-[A-Za-z0-9_-]+/;
 
-export function splitFrontMatter(markdown, sourcePath = '<memory>') {
-  if (!markdown.startsWith('---\n')) {
-    throw new Error(`skill missing front-matter: ${sourcePath}`);
-  }
-
-  const endIndex = markdown.indexOf('\n---\n', 4);
-  if (endIndex === -1) {
-    throw new Error(`skill missing closing front-matter delimiter: ${sourcePath}`);
-  }
-
-  return {
-    frontMatter: markdown.slice(4, endIndex),
-    body: markdown.slice(endIndex + '\n---\n'.length),
-  };
-}
+export { splitFrontMatter };
 
 export function transformFrontMatterForCodex(frontMatter, options = {}) {
   const sourcePath = options.sourcePath ?? '<memory>';
-  const blocks = collectFrontMatterBlocks(frontMatter, sourcePath);
-  const keys = new Set(blocks.map((block) => block.key));
-
-  for (const requiredKey of ['name', 'description']) {
-    if (!keys.has(requiredKey)) {
-      throw new Error(`skill missing ${requiredKey}: ${sourcePath}`);
-    }
-  }
-
-  return blocks
-    .filter((block) => !unsupportedFrontMatterKeys.has(block.key))
-    .map((block) => block.lines.join('\n'))
-    .join('\n');
+  return transformFrontMatter(frontMatter, { sourcePath, unsupportedFrontMatterKeys });
 }
 
 export function rewriteCodexRuntimeReferences(body) {
-  return body
-    .split('\n')
-    .map((line) => rewriteLineForCodex(line))
-    .join('\n');
+  return rewriteRuntimeReferences(body, rewriteLineForCodex);
 }
 
 export function validateCodexSkill(markdown, options = {}) {
   const sourcePath = options.sourcePath ?? '<memory>';
-  const errors = [];
-  let frontMatter;
-
-  try {
-    frontMatter = splitFrontMatter(markdown, sourcePath).frontMatter;
-    const blocks = collectFrontMatterBlocks(frontMatter, sourcePath);
-    const keys = new Set(blocks.map((block) => block.key));
-    for (const requiredKey of ['name', 'description']) {
-      if (!keys.has(requiredKey)) {
-        errors.push(`generated Codex skill missing ${requiredKey} frontmatter`);
-      }
-    }
-    for (const unsupportedKey of unsupportedFrontMatterKeys) {
-      if (keys.has(unsupportedKey)) {
-        errors.push(`generated Codex skill contains unsupported frontmatter: ${unsupportedKey}`);
-      }
-    }
-  } catch (error) {
-    errors.push(error.message);
-  }
-
-  for (const pattern of forbiddenOutputPatterns) {
-    if (pattern.test(markdown)) {
-      errors.push(`generated Codex skill contains forbidden pattern: ${pattern.source}`);
-    }
-  }
-
-  if (actSlashInvocationPattern.test(markdown)) {
-    errors.push('generated Codex skill contains forbidden ACT slash invocation');
-  }
-
-  return errors;
+  return validateTransformedSkill(markdown, {
+    sourcePath,
+    toolName: 'Codex',
+    unsupportedFrontMatterKeys,
+    forbiddenOutputPatterns,
+    actSlashInvocationPattern,
+  });
 }
 
 export function transformSkillForCodex(markdown, options = {}) {
   const sourcePath = options.sourcePath ?? '<memory>';
   const includeGeneratedMarker = options.includeGeneratedMarker ?? true;
-  const { frontMatter, body } = splitFrontMatter(markdown, sourcePath);
-  const transformedFrontMatter = transformFrontMatterForCodex(frontMatter, { sourcePath });
-  const transformedBody = rewriteCodexRuntimeReferences(body, { sourcePath });
-  const marker = includeGeneratedMarker
-    ? `<!-- ACT generated Codex skill from ${sourcePath}. Do not edit this installed copy. -->\n\n`
-    : '';
-  const output = `---\n${transformedFrontMatter}\n---\n${marker}${codexRuntimeNotice}${transformedBody}`;
-  return output.endsWith('\n') ? output : `${output}\n`;
-}
-
-function collectFrontMatterBlocks(frontMatter, sourcePath) {
-  const lines = frontMatter.split('\n');
-  const blocks = [];
-  let currentBlock = null;
-
-  for (const line of lines) {
-    const match = line.match(/^([A-Za-z0-9_-]+):/);
-    if (match) {
-      if (currentBlock) {
-        blocks.push(currentBlock);
-      }
-      currentBlock = {
-        key: match[1],
-        lines: [line],
-      };
-      continue;
-    }
-
-    if (!currentBlock) {
-      throw new Error(`unsupported front-matter format before first top-level key: ${sourcePath}`);
-    }
-
-    currentBlock.lines.push(line);
-  }
-
-  if (currentBlock) {
-    blocks.push(currentBlock);
-  }
-
-  return blocks;
+  return transformSkill(markdown, {
+    sourcePath,
+    includeGeneratedMarker,
+    toolName: 'Codex',
+    runtimeNotice: codexRuntimeNotice,
+    unsupportedFrontMatterKeys,
+    rewriteLine: rewriteLineForCodex,
+  });
 }
 
 function rewriteLineForCodex(line) {
