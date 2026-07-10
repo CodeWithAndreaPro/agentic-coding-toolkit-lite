@@ -178,11 +178,9 @@ Each stage produces files that inform the next, reducing ambiguity and rework.
 
 ## Requirements
 
-- [Claude Code](https://claude.ai/code), [OpenCode](https://opencode.ai/docs/), [Codex CLI](https://developers.openai.com/codex/cli), [Cursor](https://cursor.com/), [Antigravity](https://antigravity.google/), or GitHub Copilot CLI `>= 1.0.63`
+- [Claude Code](https://claude.ai/code), [OpenCode](https://opencode.ai/docs/), [Codex CLI](https://developers.openai.com/codex/cli), [Cursor](https://cursor.com/), [Antigravity](https://antigravity.google/), or [GitHub Copilot CLI](https://github.com/features/copilot/cli/)
 - [Node.js](https://nodejs.org/) (used by the installer for shared settings and Codex skill generation)
 - Git
-
-GitHub Copilot CLI `>= 1.0.63` is the supported Copilot version because ACT Lite assumes skill discovery and relative-path behavior are reliable on supported versions. The installer does not check the Copilot binary or enforce this version.
 
 ## License
 
