@@ -58,7 +58,7 @@ Look for:
 
 Respect explicit scope. Do not flag excluded behavior as missing.
 
-## Findings
+## Findings Report
 
 Findings come first. Order them by severity or execution risk.
 
@@ -74,18 +74,23 @@ Each finding must include what is wrong or unclear, evidence, why it matters, an
 Use this shape:
 
 ```md
-1. **High: Short finding title**
-Spec: `<Spec>`
-Evidence: ...
-Why it matters: ...
-Recommended Spec change: ...
+### 1. High: Short finding title
+**Spec**: `<Spec>`
+**Evidence**: ...
+**Why it matters**: ...
+**Recommended Spec change**: ...
+
 ```
 
-After findings, list strengths and residual risks. If no findings are found, say so explicitly and list residual risks. If edits were not made, say that recommendations are proposed changes only.
+After findings, list strengths and residual risks.
+
+Print the full report — findings, strengths, residual risks — as visible message text before anything else happens. Do not proceed to the final prompt until the complete report appears in your output.
+
+If no findings are found, say so explicitly.
 
 ## Final Prompt
 
-After presenting findings, ask what to do next.
+Only after the full report is visible in your output, ask what to do next.
 
 Use these options:
 
@@ -93,11 +98,11 @@ Use these options:
 2. `Discuss Findings`: Talk through findings or revise recommendations before editing.
 3. `Leave Spec As-Is`: Keep recommendations unapplied.
 
-If there are no blocking findings, do not force a prompt. State that no blocking findings were found, list residual risks, and say the Spec is ready if the user accepts the residual risks.
-
 ## Editing
 
-If the user explicitly asked you to edit the Spec, first complete the review. Then apply only focused changes to the same Spec that resolve reviewed findings and stay within the agreed scope.
+Review first. Do not edit the Spec until findings are printed and the user approves editing.
+
+After approval, apply only focused changes to the same Spec that resolve reviewed findings and stay within the agreed scope.
 
 Before editing, briefly list the changes. If a change requires a product decision, ask one focused question instead of guessing.
 
