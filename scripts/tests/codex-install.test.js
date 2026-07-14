@@ -102,6 +102,14 @@ function writeUnownedTarget(fixture, skillName, body = 'user-authored\n') {
 
 {
   const fixture = makeFixture();
+  const source = path.join(fixture.repo, 'skills', 'act-update', 'SKILL.md');
+  fs.writeFileSync(source, fs.readFileSync(source, 'utf8').replace(/\n/g, '\r\n'));
+  assertSuccess(runInstall(fixture), 'install with CRLF skill front matter');
+  assertGeneratedSkill(fixture, 'act-update');
+}
+
+{
+  const fixture = makeFixture();
   writeUnownedTarget(fixture, 'act-config');
   assertSuccess(runInstall(fixture, 'n'), 'declined install');
   assert.strictEqual(fs.readFileSync(path.join(skillTarget(fixture, 'act-config'), 'SKILL.md'), 'utf8'), 'user-authored\n');

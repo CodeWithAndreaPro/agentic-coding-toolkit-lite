@@ -1,4 +1,9 @@
 export function splitFrontMatter(markdown, sourcePath = '<memory>') {
+  // Accept Windows checkouts that convert Markdown to CRLF.
+  // See https://github.com/CodeWithAndreaPro/agentic-coding-toolkit/issues/89
+  // and https://github.com/CodeWithAndreaPro/agentic-coding-toolkit/issues/90.
+  markdown = markdown.replace(/\r\n/g, '\n');
+
   if (!markdown.startsWith('---\n')) {
     throw new Error(`skill missing front-matter: ${sourcePath}`);
   }
