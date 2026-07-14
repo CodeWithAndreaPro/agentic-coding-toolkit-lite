@@ -5,6 +5,11 @@ All notable changes to the Agentic Coding Toolkit will be documented in this fil
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.6] - 2026-07-14
+
+### Fixed
+- Fixed Windows installs from CRLF checkouts so valid skill front matter is accepted when generating Codex and Copilot skills (fixes #89 and #90).
+
 ## [1.0.5] - 2026-07-13
 
 ### Fixed
